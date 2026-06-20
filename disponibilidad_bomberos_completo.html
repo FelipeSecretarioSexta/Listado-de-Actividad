@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disponibilidad Sexta Compañía</title>
+<style>
+body{font-family:Arial,sans-serif;margin:20px}
+table{border-collapse:collapse;width:100%;margin-bottom:20px}
+th,td{border:1px solid #ccc;padding:8px;text-align:left}
+th{background:#f0f0f0}
+select{width:100%}
+</style>
+</head>
+<body>
+
+<h1>Disponibilidad de Personal</h1>
+
+<h2>Resumen</h2>
+<table>
+<tr><th>Categoría</th><th>🟢 Disponibles</th><th>🟡 Localizables</th><th>🔴 No disponibles</th></tr>
+<tr><td>Oficiales Operativos</td><td id="oficiales-verde">0</td><td id="oficiales-amarillo">0</td><td id="oficiales-rojo">0</td></tr>
+<tr><td>Conductores</td><td id="conductores-verde">0</td><td id="conductores-amarillo">0</td><td id="conductores-rojo">0</td></tr>
+<tr><td>Voluntarios</td><td id="voluntarios-verde">0</td><td id="voluntarios-amarillo">0</td><td id="voluntarios-rojo">0</td></tr>
+</table>
+
+<h2>Oficiales Operativos</h2>
+<table id="oficiales">
+<tr><th>Nombre</th><th>Estado</th></tr>
+<tr><td>Capitán Rodrigo Brana</td><td><select onchange="guardarEstado(this,'Capitán Rodrigo Brana')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Teniente I Alejandro Astorga</td><td><select onchange="guardarEstado(this,'Teniente I Alejandro Astorga')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Teniente II Jose Vidal</td><td><select onchange="guardarEstado(this,'Teniente II Jose Vidal')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Teniente III Yajayra Miranda</td><td><select onchange="guardarEstado(this,'Teniente III Yajayra Miranda')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Teniente de Máquina Sergio Fernández</td><td><select onchange="guardarEstado(this,'Teniente de Máquina Sergio Fernández')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Ayudante de Máquinas Juan Robles</td><td><select onchange="guardarEstado(this,'Ayudante de Máquinas Juan Robles')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+</table>
+
+<h2>Conductores</h2>
+<table id="conductores">
+<tr><th>Nombre</th><th>Estado</th></tr>
+<tr><td>Sergio Fernández</td><td><select onchange="guardarEstado(this,'Sergio Fernández')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Juan Robles</td><td><select onchange="guardarEstado(this,'Juan Robles')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Alejandro Astorga</td><td><select onchange="guardarEstado(this,'Alejandro Astorga')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Jose Vidal</td><td><select onchange="guardarEstado(this,'Jose Vidal')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Yajayra Miranda</td><td><select onchange="guardarEstado(this,'Yajayra Miranda')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Gustavo Aqueveque</td><td><select onchange="guardarEstado(this,'Gustavo Aqueveque')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Piero Rojas</td><td><select onchange="guardarEstado(this,'Piero Rojas')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+</table>
+
+<h2>Voluntarios</h2>
+<table id="voluntarios">
+<tr><th>Nombre</th><th>Estado</th></tr>
+<tr><td>Gerardo Espinoza</td><td><select onchange="guardarEstado(this,'Gerardo Espinoza')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Andrés Ortiz</td><td><select onchange="guardarEstado(this,'Andrés Ortiz')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Carolina Antillanca</td><td><select onchange="guardarEstado(this,'Carolina Antillanca')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Danilo Gonzalez</td><td><select onchange="guardarEstado(this,'Danilo Gonzalez')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Daniel Robles</td><td><select onchange="guardarEstado(this,'Daniel Robles')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Alvaro Rivas</td><td><select onchange="guardarEstado(this,'Alvaro Rivas')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Dylan Martinez</td><td><select onchange="guardarEstado(this,'Dylan Martinez')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Felipe Fernandez</td><td><select onchange="guardarEstado(this,'Felipe Fernandez')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Brisa Cid</td><td><select onchange="guardarEstado(this,'Brisa Cid')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Selena Cid</td><td><select onchange="guardarEstado(this,'Selena Cid')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Emilia Rivas</td><td><select onchange="guardarEstado(this,'Emilia Rivas')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Andrés Sepulveda</td><td><select onchange="guardarEstado(this,'Andrés Sepulveda')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Jonatan Vidal</td><td><select onchange="guardarEstado(this,'Jonatan Vidal')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+<tr><td>Matías Fernandez</td><td><select onchange="guardarEstado(this,'Matías Fernandez')"><option>🟢 Disponible</option><option>🟡 Localizable</option><option>🔴 No disponible</option></select></td></tr>
+</table>
+
+<script>
+function contarEstados(tablaId,prefijo){
+let verde=0,amarillo=0,rojo=0;
+document.querySelectorAll('#'+tablaId+' select').forEach(select=>{
+if(select.value.includes('🟢')) verde++;
+else if(select.value.includes('🟡')) amarillo++;
+else if(select.value.includes('🔴')) rojo++;
+});
+document.getElementById(prefijo+'-verde').textContent=verde;
+document.getElementById(prefijo+'-amarillo').textContent=amarillo;
+document.getElementById(prefijo+'-rojo').textContent=rojo;
+}
+
+function actualizarResumen(){
+contarEstados('oficiales','oficiales');
+contarEstados('conductores','conductores');
+contarEstados('voluntarios','voluntarios');
+}
+
+function guardarEstado(select,nombre){
+localStorage.setItem(nombre,select.value);
+actualizarResumen();
+}
+
+window.onload=function(){
+document.querySelectorAll('select').forEach(select=>{
+let nombre=select.getAttribute('onchange').match(/'([^']+)'/)[1];
+let guardado=localStorage.getItem(nombre);
+if(guardado) select.value=guardado;
+});
+actualizarResumen();
+}
+</script>
+
+</body>
+</html>
